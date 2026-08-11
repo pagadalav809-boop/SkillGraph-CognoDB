@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>SkillGraph</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+</head>
+
+<body>
+
+    <header class="header">
+
+        <div>
+
+            <h1>SkillGraph</h1>
+
+            <p>
+                Find jobs based on your skills
+            </p>
+
+        </div>
+
+        <div id="databaseStatus">
+            Checking database...
+        </div>
+
+    </header>
+
+
+    <main class="container">
+
+        <section class="card">
+
+            <h2>Select Candidate</h2>
+
+            <p>
+                Choose a candidate to see recommended jobs.
+            </p>
+
+            <select id="personSelect">
+
+                <option value="">
+                    Loading candidates...
+                </option>
+
+            </select>
+
+        </section>
+
+
+        <section class="card">
+
+            <div class="section-header">
+
+                <div>
+
+                    <h2>Recommended Jobs</h2>
+
+                    <p>
+                        Jobs are ranked according to skill matching.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div id="loading" class="message hidden">
+
+                Loading recommendations...
+
+            </div>
+
+
+            <div id="error" class="message error hidden">
+
+            </div>
+
+
+            <div id="empty" class="message hidden">
+
+                No matching jobs found.
+
+            </div>
+
+
+            <div id="jobList">
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script
+        src="{{ url_for('static', filename='app.js') }}">
+    </script>
+
+</body>
+
+</html>
